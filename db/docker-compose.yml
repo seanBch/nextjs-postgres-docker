@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  web:
+    image: hello-world-nextjs
+    ports:
+      - "3000:80"
+    depends_on:
+    - db
+
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_USER: poros
+      POSTGRES_PASSWORD: poros123
+      POSTGRES_DB: porosdb
+    ports:
+      - "5432:5432"
+
